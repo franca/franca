@@ -29,6 +29,9 @@ Workflow {
 				runtimeTest = {
 					enabled = true
 					root = "../../tests/${projectName}.tests.base"
+					manifest = {
+						merge = false
+					}
 				}
 				genericIde = {
 					enabled = true
@@ -45,6 +48,9 @@ Workflow {
 				eclipsePluginTest = {
 					enabled = true
 					root = "../../tests/${projectName}.tests.base"
+					manifest = {
+						merge = false
+					}
 				}
 				createEclipseMetaData = true
 			}
