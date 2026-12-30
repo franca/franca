@@ -20,7 +20,7 @@ Require-Bundle: org.franca.deploymodel.dsl;visibility:=reexport,
  org.eclipse.xtext.xbase.lib;bundle-version="2.15.0"
 Import-Package: org.apache.log4j,
  org.franca.deploymodel.dsl.ide.contentassist.antlr
-Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Bundle-RequiredExecutionEnvironment: JavaSE-11
 Export-Package: org.franca.deploymodel.dsl.ui,
  org.franca.deploymodel.dsl.ui.contentassist,
  org.franca.deploymodel.dsl.ui.internal,

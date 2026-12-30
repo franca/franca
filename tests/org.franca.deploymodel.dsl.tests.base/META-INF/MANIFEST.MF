@@ -31,7 +31,7 @@ Import-Package: org.apache.commons.logging,
  org.junit.runners.model;version="4.5.0",
  org.hamcrest;core=split,
  org.hamcrest.core
-Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Bundle-RequiredExecutionEnvironment: JavaSE-11
 Export-Package: org.franca.deploymodel.dsl,
  org.franca.deploymodel.dsl.tests;x-internal=true,
  org.franca.deploymodel.dsl.ui.tests;x-internal=true

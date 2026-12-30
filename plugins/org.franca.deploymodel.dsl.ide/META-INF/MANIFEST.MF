@@ -11,7 +11,7 @@ Require-Bundle: org.franca.deploymodel.dsl;visibility:=reexport,
  org.eclipse.xtend.lib;bundle-version="2.15.0",
  org.antlr.runtime
 Import-Package: org.apache.log4j
-Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Bundle-RequiredExecutionEnvironment: JavaSE-11
 Export-Package: org.franca.deploymodel.dsl.ide.contentassist.antlr,
  org.franca.deploymodel.dsl.ide.contentassist.antlr.internal,
  org.franca.deploymodel.dsl.ide.highlighting

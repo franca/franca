@@ -6,7 +6,7 @@ Bundle-Version: 0.14.0.qualifier
 Bundle-ClassPath: .
 Bundle-Vendor: itemis AG
 Bundle-Localization: plugin
-Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Bundle-RequiredExecutionEnvironment: JavaSE-11
 Export-Package: org.franca.core,
  org.franca.core.buildutil,
  org.franca.core.contracts,
