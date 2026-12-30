@@ -1,27 +1,102 @@
-name: Build 
+name: Build
 
-on: [push]
+on:
+  push:
+    branches: [master, develop]
+    tags: ['v*']
+  pull_request:
+  # Weekly build without cache, in order to detect broken update sites early.
+  # Note: GitHub runs this for the default branch only.
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      checks: write
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
+
       - name: Set up JDK 11
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v6
         with:
           java-version: '11'
           distribution: 'temurin'
+          # no cache for scheduled builds and releases
+          cache: ${{ (github.event_name != 'schedule' && github.ref_type != 'tag') && 'maven' || '' }}
+          cache-dependency-path: |
+            **/pom.xml
+            releng/org.franca.targetplatform/*.target
+
+      # UI tests need a display
       - name: Build with Maven
-        uses: coactions/setup-xvfb@v1
+        run: xvfb-run --auto-servernum mvn -f releng/org.franca.parent --batch-mode --no-transfer-progress --update-snapshots clean verify
+
+      - name: Publish test report
+        uses: mikepenz/action-junit-report@v6
+        if: ${{ !cancelled() }}
         with:
-          run: mvn -f releng/org.franca.parent --batch-mode --update-snapshots clean verify
-      - name: Publish Test Report
-        uses: mikepenz/action-junit-report@v3
-        with:
-          check_name: "Test Results"
+          check_name: Test Results
           report_paths: '**/target/surefire-reports/*.xml'
+          require_tests: true
           fail_on_failure: true
-          summary: true
           detailed_summary: true
+          # pull requests from forks are not allowed to create check runs
+          annotate_only: ${{ github.event_name == 'pull_request' }}
+
+      - name: Upload update site and Maven plugin
+        uses: actions/upload-artifact@v7
+        with:
+          name: franca-release-files
+          path: |
+            releng/org.franca.updatesite/target/site_franca_*.zip
+            releng/org.franca.deploymodel.maven.plugin/target/franca-deploymodel-maven-plugin-*.jar
+          if-no-files-found: error
+          retention-days: 30
+
+  # For version tags (e.g., v0.14.0): create a draft release, which has to be published manually.
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: franca-release-files
+          path: files
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          mkdir release
+          site=$(find files -name 'site_franca_*.zip')
+          plugin=$(find files -name 'franca-deploymodel-maven-plugin-*.jar')
+          # e.g., 0.14.0.202612301301
+          full=$(basename "$site" .zip)
+          full=${full#site_franca_}
+          version=${full%.*}
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Tag $TAG doesn't match the built version $version"
+            exit 1
+          fi
+          cp "$site" release/
+          cp "$plugin" "release/franca-deploymodel-maven-plugin-$version-${full##*.}.jar"
+          gh release create "$TAG" --draft --verify-tag --title "$TAG" --generate-notes release/*
