@@ -10,6 +10,23 @@
 	</parent>
 	<artifactId>org.franca.core.dsl</artifactId>
 	<packaging>eclipse-plugin</packaging>
+	<dependencies>
+		<!-- ANTLR generator used by the Xtext workflow. If it is on the classpath, Xtext
+			doesn't try to download antlr-generator-3.2.0-patch.jar (which fails since the
+			server redirects from http to https). Needed at build time only. -->
+		<dependency>
+			<groupId>org.eclipse.xtext</groupId>
+			<artifactId>xtext-antlr-generator</artifactId>
+			<version>2.1.1</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.xtext</groupId>
+			<artifactId>antlr-generator</artifactId>
+			<version>3.2.1</version>
+			<scope>provided</scope>
+		</dependency>
+	</dependencies>
 	<build>
 		<resources>
 			<resource>

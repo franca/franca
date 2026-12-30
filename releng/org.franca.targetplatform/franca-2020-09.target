@@ -19,7 +19,7 @@
     <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" type="InstallableUnit">
       <unit id="de.itemis.xtext.antlr.sdk.feature.group" version="2.1.1.v201405091103"/>
       <unit id="de.itemis.xtext.antlr.feature.feature.group" version="2.1.1.v201405091103"/>
-      <repository location="http://download.itemis.com/updates/releases/2.1.1"/>
+      <repository location="https://artifacts.itemis.cloud/repository/p2/xtext-updates/releases/2.1.1/"/>
     </location>
     <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" type="InstallableUnit">
       <unit id="org.eclipse.emf.mwe2.language.sdk.feature.group" version="2.12.0.v20201119-2018"/>
@@ -58,10 +58,6 @@
     <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" type="InstallableUnit">
       <unit id="org.xpect.sdk.feature.group" version="0.2.0.201706301756"/>
       <repository location="http://www.xpect-tests.org/updatesite/nightly/local/"/>
-    </location>
-    <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" type="InstallableUnit">
-      <unit id="org.eclipse.eclemma.feature.feature.group" version="3.1.6.202206011447"/>
-      <repository location="http://update.eclemma.org/"/>
     </location>
   </locations>
   <environment>
