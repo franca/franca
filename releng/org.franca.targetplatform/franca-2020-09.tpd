@@ -5,6 +5,14 @@
 // Homepage: https://github.com/eclipse-cbi/targetplatform-dsl 
 //
 
+// ATTENTION: The generated .target file has been extended manually. PDE follows the repository
+// references of the update sites and would select the latest versions of the MWE and
+// commons.logging bundles, which need Java 21 or do not fit to Eclipse 2020-09. Therefore,
+// org.eclipse.emf.mwe.core/utils, org.eclipse.emf.mwe2.runtime and org.apache.commons.logging
+// are pinned in the affected locations. This needs several repositories per location, which
+// isn't supported by the TPD language. Redo this after regenerating the .target file.
+//
+
 target "Franca Target Platform - Eclipse 4.17"
 
 with requirements source
